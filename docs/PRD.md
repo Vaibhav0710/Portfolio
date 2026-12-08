@@ -32,7 +32,7 @@ Sections, top to bottom (`src/app/page.tsx`):
 6. **Voting system** (lead project): one vote's journey as sideways cards, the flow diagram, the "try to vote twice"
    demo (201 / 200 replay / 409), proof (tests, load run, near-simultaneous votes, chaos checks, Kubernetes on
    kind, observability) and per-service repo links.
-7. **Other projects**: Courier, then earlier practice.
+7. **Other projects**: LLM connector and Courier cards, then earlier practice.
 8. **Skills**: backend only, filterable by "Used at work" / "Projects and training".
 9. **Education** (PG-DAC with modules; B.E. Mechanical, MESCOE/SPPU, 2019–2023) and certifications.
 10. **Contact**: closing line, notice period and open-to locations, email, phone, LinkedIn and GitHub cards,

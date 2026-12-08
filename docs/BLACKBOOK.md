@@ -40,6 +40,14 @@ screenshots going stale (solved with headless Chrome captures).
 
 ## Part 2: log (newest first)
 
+### 2026-12-08
+- Added the LLM connector (`proj_6`) as the first card in "Other projects", before Courier; the section now renders
+  `PROJECT_CARDS` and the "Earlier practice" list spans the full width under the two cards. Text from proj_6.b1,
+  b2 and b4 only; it says the connector was checked live against Ollama and Gemini, never against Anthropic.
+- Fixed the internship migration bullet: "9 reached production" became "7 of them run in production". The master
+  profile corrected exp_1.b1 the same day (2 APIs were reverted, 1 only reached QA), and the number check in
+  `constants.test.ts` caught the old figure.
+
 ### 2026-11-27
 - Removed the Apna College "Alpha: DSA with Java" certificate (`cert_2`) from the certifications list at Vaibhav's
   request (also removed from the master profile, the CV and the Naukri texts). DSA practice repos stay under projects.

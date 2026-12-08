@@ -322,7 +322,7 @@ const ROLES: Role[] = [
       {
         // [exp_1.b1, exp_1.b2]
         title: "MongoDB to PostgreSQL migration",
-        text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback). 9 reached production with identical responses.",
+        text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback), verified with identical responses. 7 of them run in production.",
       },
       {
         // [exp_1.b7]
@@ -519,9 +519,19 @@ export const VOTING_REPOS: RepoLink[] = [
 ];
 
 // ==========================================
-// Other projects [proj_3, proj_4, proj_5, ach_1]
+// Other projects [proj_6, proj_3, proj_4, proj_5, ach_1]
 // ==========================================
-export const COURIER_PROJECT: Project = {
+// [proj_6.b1, proj_6.b2, proj_6.b4] Live-checked against Ollama and Gemini only; never "tested against Anthropic's API"
+const LLM_CONNECTOR_PROJECT: Project = {
+  title: "LLM connector",
+  period: "Dec 2026",
+  stack: "Java 21, Spring Boot 4",
+  summary:
+    "A cloneable Spring Boot service that puts LLM providers behind one REST API: it lists each model's tokens used and left, and sends conversations through three hand-written adapters (OpenAI-compatible, Anthropic, Gemini), whole or streamed as Server-Sent Events. Daily and monthly token budgets come from its own PostgreSQL ledger; a call over budget gets 429 before the provider is called. 147 tests at 96% coverage, checked end to end against a local Ollama model and the Gemini API.",
+  link: "https://github.com/Vaibhav0710/LLM_Connector_BoilerPlate",
+};
+
+const COURIER_PROJECT: Project = {
   // [proj_3.b1, proj_3.b2]
   title: "Courier management system",
   period: "2025",
@@ -531,10 +541,13 @@ export const COURIER_PROJECT: Project = {
   link: "https://github.com/Vaibhav0710/Courier-management-system",
 };
 
+// Cards in the "Other projects" section, strongest first
+export const PROJECT_CARDS: Project[] = [LLM_CONNECTOR_PROJECT, COURIER_PROJECT];
+
 // UI labels for the other projects, not claims
 export const OTHER_PROJECTS = {
   label: "Other projects",
-  courierLink: "Code on GitHub",
+  codeLink: "Code on GitHub",
   earlierHeading: "Earlier practice",
 };
 
