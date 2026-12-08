@@ -14,6 +14,8 @@
 | `src/lib/voteDemo.test.ts`, `VoteDemo.test.tsx` | Demo rules (201, 200 replay, 409), a second request mid-run resets the steps |
 | `CountUp.test.tsx` | Final value rendered and spoken, kept without IntersectionObserver and with reduced motion |
 | `ContactForm.test.tsx` | Focus moves to the sent heading after a successful send (fetch is stubbed) |
+| `app/api/profile-photo/route.test.ts` | `?theme=light`/`dark`/none fetch the matching Drive photo, an unknown theme is 400; passes on a Drive image with CDN cache headers; a sign-in page, an error status or a failed fetch gives 502 `no-store` (fetch is stubbed) |
+| `ProfileSection.test.tsx` | The light photo is hidden in the dark theme; the dark photo shows only in it |
 
 The truth tests read `career/master_profile.yaml` (and the notice period from `career/qa_bank.yaml`) by walking up
 from the repo folder, with helpers in `src/test-utils/truth.ts`. Where the profile is not on disk (CI, Vercel) the

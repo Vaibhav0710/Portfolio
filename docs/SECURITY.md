@@ -19,7 +19,7 @@ None: the site is public and read-only. No accounts, no admin pages.
 | Service | Gets |
 |---|---|
 | Vercel | Hosts the site; sees visitor requests |
-| Google Drive (`lh3.googleusercontent.com`) | Photo fetch from the server, at most once a day |
+| Google Drive (`lh3.googleusercontent.com`) | Photo fetch from the server when the CDN copy (1 day) has expired |
 | Google Drive (`drive.google.com`) | CV downloads: Google sees the visitor's request |
 | Web3Forms | Name, email and message a visitor submits |
 | Vercel Web Analytics | Anonymous page views: page, referrer, country, device. No cookies, no personal data |
@@ -33,6 +33,12 @@ None: the site is public and read-only. No accounts, no admin pages.
 ## CV file in Drive
 The CV file and its folder must be shared as "Anyone with the link: **Viewer**", never Editor, or any visitor
 could replace or delete it. Check with the Drive permissions before linking a new file.
+
+## Photo files in Drive
+Both hero photos (light and dark; ids in `src/app/api/profile-photo/route.ts`) must also be shared as "Anyone with
+the link: **Viewer**". If one is not, Google answers with a sign-in page; the route then returns 502 and the hero
+shows the alt text in that theme.
+Check a new file signed out (`curl -sI https://lh3.googleusercontent.com/d/<id>` → `image/*`) before linking it.
 
 ## Hard rules
 - Never push or deploy without Vaibhav's OK.

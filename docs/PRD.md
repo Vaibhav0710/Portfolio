@@ -22,7 +22,7 @@ the core requirement.
 
 ## Functional requirements
 Sections, top to bottom (`src/app/page.tsx`):
-1. **Hero**: photo, open-to-work badge, pitch, location chips, Email me / Download CV / LinkedIn / GitHub, and the
+1. **Hero**: photo (light-background photo in the light theme, black-and-white one in the dark theme), open-to-work badge, pitch, location chips, Email me / Download CV / LinkedIn / GitHub, and the
    focus chart (sharpens on scroll, lens on hover) ending in "If you can read this, we should talk."
 2. **About**: a short first-person statement that fills in as you scroll, then a short story.
 3. **In numbers**: 1.5 years, 400+ pull requests authored, 180+ reviewed, 59 documents written.

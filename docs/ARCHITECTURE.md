@@ -5,7 +5,7 @@
 ```
 Browser ──► Vercel (Next.js 16, static "/" page)
               ├─ /                       pre-rendered HTML from src/app/page.tsx
-              ├─ /api/profile-photo      serverless proxy → Google Drive image (cached 1 day)
+              ├─ /api/profile-photo      serverless proxy → Google Drive image, ?theme=light|dark (CDN-cached 1 day, images only)
               └─ /Vaibhav_Jain_...CV.pdf  redirect → the CV in Google Drive (old links keep working)
 Browser ──► api.web3forms.com            contact form submit (client-side, public access key)
 Browser ──► Vercel Web Analytics          page-view beacon (no cookies)
@@ -43,7 +43,7 @@ src/
 | `src/app/layout.tsx` | Fonts (Archivo, Source Serif 4, JetBrains Mono), metadata/Open Graph (`PERSON.siteUrl`), the inline theme script, `<Analytics />` |
 | `src/app/motion.css` | Every scroll-driven animation, the pin rules and the `.lift` / `.tilt` / `.press` feedback; imported by `globals.css`, unlayered |
 | Server components | Every section; they render constants and add motion class names |
-| `app/api/profile-photo/route.ts` | Fetches the Drive photo with `revalidate: 86400`, sends public cache headers |
+| `app/api/profile-photo/route.ts` | Fetches the light or dark Drive photo (`?theme=`, default light, else 400) without Next caching; passes on only an `image/*` answer, with CDN cache headers (1 day), else 502 `no-store` |
 | `src/app/not-found.tsx` | 404 page in the hero plate's look |
 
 ### Client islands (`"use client"`)

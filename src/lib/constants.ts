@@ -150,7 +150,8 @@ export const PERSON = {
   github: "https://github.com/Vaibhav0710",
   githubLabel: "github.com/Vaibhav0710",
   sourceCode: "https://github.com/Vaibhav0710/Portfolio",
-  photo: "/api/profile-photo",
+  // The hero shows the light photo in the light theme and the dark one in the dark theme
+  photo: { light: "/api/profile-photo?theme=light", dark: "/api/profile-photo?theme=dark" },
   // CV lives in Google Drive (career/cv PDF, replaced with "Upload new version" so this link never changes)
   cv: "https://drive.google.com/uc?export=download&id=1Xc38Mk7qPtW-W6wwbd1RVbXLqIZ8Odv4",
   siteUrl: "https://vaibhav-jain.dev",
