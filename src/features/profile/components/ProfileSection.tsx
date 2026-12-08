@@ -11,18 +11,24 @@ const PILL_BUTTON = "press inline-flex min-h-[50px] items-center rounded-full px
 const ICON_BUTTON =
   "press inline-flex size-[50px] items-center justify-center rounded-full border border-rule text-ink hover:text-accent";
 
+// The photo comes from our own /api route and is small, so next/image would add nothing
+const Portrait = ({ src, themeClass }: { src: string; themeClass: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    src={src}
+    alt={`Portrait of ${PERSON.name}`}
+    width={PHOTO_SIZE}
+    height={PHOTO_SIZE}
+    className={`hPhoto shrink-0 rounded-[28px] object-cover shadow-card ${themeClass}`}
+  />
+);
+
+// Both photos are in the page and the "dark" class on <html> shows one, so the theme toggle swaps them instantly
 const Intro = () => (
   <>
     <div className="flex flex-wrap items-center gap-[18px]">
-      {/* The photo comes from our own /api route and is small, so next/image would add nothing */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={PERSON.photo}
-        alt={`Portrait of ${PERSON.name}`}
-        width={PHOTO_SIZE}
-        height={PHOTO_SIZE}
-        className="hPhoto shrink-0 rounded-[28px] object-cover shadow-card"
-      />
+      <Portrait src={PERSON.photo.light} themeClass="dark:hidden" />
+      <Portrait src={PERSON.photo.dark} themeClass="hidden dark:block" />
       <p className="m-0 inline-flex items-center gap-2.5 rounded-full border border-rule bg-plate px-3.5 py-2 font-sans text-sm font-semibold">
         <span aria-hidden="true" className="live size-[9px] shrink-0 rounded-full bg-ok" />
         {HERO.badge}

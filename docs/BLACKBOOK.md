@@ -40,6 +40,18 @@ screenshots going stale (solved with headless Chrome captures).
 
 ## Part 2: log (newest first)
 
+### 2026-12-09
+- Incident: the hero photo showed only its alt text on the live site. The Drive photo file (`1oxR5w…`) was no
+  longer public, so Google redirected to a sign-in page; `/api/profile-photo` checked only `response.ok`, passed
+  the ~950 KB sign-in HTML on as the photo, and the route and fetch caches kept it for a day. Fix: new public photo
+  file (`15_44v…`, shirt-and-tie photo chosen over the dark black-and-white one, which disappears at 104 px on the
+  dark hero); the route now passes on only `image/*` answers and returns 502 `no-store` otherwise, and Next's
+  route/fetch caches were dropped so only a real image is cached (by the CDN, 1 day). Lesson: a proxy must check
+  what it got, not only that the request succeeded.
+- At Vaibhav's request the hero now shows the light photo in the light theme and the black-and-white photo
+  (`1odws1…`) in the dark theme: the route takes `?theme=light|dark`, both images are in the page and the `dark`
+  class on `<html>` hides one, so the theme toggle swaps them with no reload (both photos load, ~50 KB together).
+
 ### 2026-12-08
 - Added the LLM connector (`proj_6`) as the first card in "Other projects", before Courier; the section now renders
   `PROJECT_CARDS` and the "Earlier practice" list spans the full width under the two cards. Text from proj_6.b1,
