@@ -322,7 +322,7 @@ const ROLES: Role[] = [
       {
         // [exp_1.b1, exp_1.b2]
         title: "MongoDB to PostgreSQL migration",
-        text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback). 9 reached production with identical responses.",
+        text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback), verified with identical responses. 7 of them run in production.",
       },
       {
         // [exp_1.b7]
