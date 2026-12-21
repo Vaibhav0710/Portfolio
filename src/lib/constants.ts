@@ -220,7 +220,7 @@ export const ABOUT_STATEMENT: string[] = [
 ];
 
 export const ABOUT_STORY =
-  "I studied mechanical engineering, then moved to software through CDAC's PG-DAC programme, where Java became my core language. Since April 2025 I've shipped production backend services at IntelligentDX, a healthtech company building software for eye-care practices: an internship that turned into a full-time role.";
+  "I studied mechanical engineering, then moved to software through CDAC's PG-DAC programme, where Java became my core language. Since April 2025 I've shipped production backend services at IntelligentDX, a healthtech company building software for eye-care practices.";
 
 // UI label, not a claim
 export const NUMBERS_LABEL = "In numbers";
@@ -274,14 +274,14 @@ export const WHY: Pitch[] = [
 ];
 
 // ==========================================
-// Experience: one company, two roles [exp_1]
+// Experience: one company, one role [exp_1]
 // Paid work is Python, Node.js and C#/.NET. Never write or imply Java here.
 // ==========================================
 const ROLES: Role[] = [
   {
     title: "Junior Software Developer",
     type: "Full-time",
-    period: "Nov 2025 – present",
+    period: "Apr 2025 – present",
     bullets: [
       {
         // [exp_1.b34]
@@ -313,13 +313,6 @@ const ROLES: Role[] = [
         title: "Accuracy dashboard, end to end",
         text: "Owned an accuracy dashboard (Flask and React/TypeScript) and redefined its metric to count only verified rows. QA reconciliation against the database passed 228 of 229 checks.",
       },
-    ],
-  },
-  {
-    title: "Software Engineer Intern",
-    type: "Internship, converted to full-time",
-    period: "Apr 2025 – Oct 2025",
-    bullets: [
       {
         // [exp_1.b1, exp_1.b2]
         title: "MongoDB to PostgreSQL migration",

@@ -53,7 +53,7 @@ export const WorkSection = () => {
           <p className="m-0 font-sans text-sm text-muted">{company.stack}</p>
         </div>
 
-        {/* The two roles form a sequence; the accent rule over the grey one draws in as Work scrolls by */}
+        {/* Roles hang on a timeline; the accent rule over the grey one draws in as Work scrolls by */}
         <div className="wl relative pl-10">
           <div aria-hidden="true" className="absolute inset-y-2 left-[7px] w-0.5 bg-rule" />
           <div aria-hidden="true" className="draw absolute inset-y-2 left-[7px] w-0.5 origin-top bg-accent" />
