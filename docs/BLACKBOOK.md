@@ -40,6 +40,10 @@ screenshots going stale (solved with headless Chrome captures).
 
 ## Part 2: log (newest first)
 
+### 2026-12-22
+- IntelligentDX is shown as one full-time role, Junior Software Developer, Apr 2025 to present, matching the master
+  profile and CV. The three cards of the earlier entry moved into it; the About story no longer mentions an internship.
+
 ### 2026-12-09
 - Incident: the hero photo showed only its alt text on the live site. The Drive photo file (`1oxR5w…`) was no
   longer public, so Google redirected to a sign-in page; `/api/profile-photo` checked only `response.ok`, passed

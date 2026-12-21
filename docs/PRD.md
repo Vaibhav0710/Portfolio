@@ -27,8 +27,8 @@ Sections, top to bottom (`src/app/page.tsx`):
 2. **About**: a short first-person statement that fills in as you scroll, then a short story.
 3. **In numbers**: 1.5 years, 400+ pull requests authored, 180+ reviewed, 59 documents written.
 4. **Why hire me**: four cards.
-5. **Work**: IntelligentDX once, two roles (intern Apr–Oct 2025, Junior Software Developer Nov 2025–present) as
-   titled cards on a timeline.
+5. **Work**: IntelligentDX once, one full-time role (Junior Software Developer, Apr 2025–present) as titled cards on a
+   timeline.
 6. **Voting system** (lead project): one vote's journey as sideways cards, the flow diagram, the "try to vote twice"
    demo (201 / 200 replay / 409), proof (tests, load run, near-simultaneous votes, chaos checks, Kubernetes on
    kind, observability) and per-service repo links.
