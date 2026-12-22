@@ -32,8 +32,8 @@ describe("pickActiveSection", () => {
 });
 
 describe("watchedSectionIds", () => {
-  test("also watches the hero and education so no stale link stays highlighted there", () => {
-    expect(watchedSectionIds(["about", "contact"])).toEqual(["top", "about", "contact", "education"]);
+  test("also watches the hero so no stale link stays highlighted there", () => {
+    expect(watchedSectionIds(["work", "contact"])).toEqual(["top", "work", "contact"]);
   });
 
   test("a crossing hero clears the highlight because no link matches it", () => {

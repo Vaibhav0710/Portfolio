@@ -1,30 +1,22 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { Bitter, Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { PERSON } from "@/lib/constants";
 import { THEME_SCRIPT } from "@/lib/theme";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const bitter = Bitter({ variable: "--font-bitter", subsets: ["latin"] });
+const spaceMono = Space_Mono({ variable: "--font-space-mono", subsets: ["latin"], weight: ["400", "700"] });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
+// Only the dark theme uses these two, so light visitors should not preload them
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], preload: false });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-});
+const FONT_VARIABLES = [spaceGrotesk, bitter, spaceMono, inter, jetbrainsMono].map((font) => font.variable).join(" ");
 
 const description =
-  "Vaibhav Jain, Java and Spring Boot backend developer in Pune with 1.5 years building production APIs in healthtech. Spring Boot, Spring Security, Spring Data JPA, microservices, PostgreSQL, Redis.";
+  "Vaibhav Jain, Java and Spring Boot backend developer in Pune with around 2 years of experience building production APIs in healthtech. Spring Boot, Spring Security, Spring Data JPA, microservices, PostgreSQL, Redis.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PERSON.siteUrl),
@@ -48,7 +40,7 @@ export default function RootLayout({
     // The head script adds the "dark" class before hydration, so the class differs from the server markup
     <html
       lang="en"
-      className={`${archivo.variable} ${sourceSerif.variable} ${jetbrainsMono.variable}`}
+      className={FONT_VARIABLES}
       suppressHydrationWarning
     >
       <head>

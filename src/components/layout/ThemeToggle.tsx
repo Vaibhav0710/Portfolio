@@ -55,7 +55,7 @@ export const ThemeToggle = () => {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="press inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-rule bg-transparent text-ink"
+      className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-rule text-ink hover:bg-tint"
     >
       {theme === "dark" && <Sun aria-hidden="true" size={ICON_SIZE} />}
       {theme === "light" && <Moon aria-hidden="true" size={ICON_SIZE} />}

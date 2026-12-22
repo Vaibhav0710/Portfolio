@@ -25,7 +25,7 @@ describe("OtherProjects", () => {
   });
 
   test("shows the LLM connector card first, then the courier card", () => {
-    const titles = [...container.querySelectorAll("article h2")].map((heading) => heading.textContent);
+    const titles = [...container.querySelectorAll("article h3")].map((heading) => heading.textContent);
 
     expect(titles).toEqual(["LLM connector", "Courier management system"]);
   });
