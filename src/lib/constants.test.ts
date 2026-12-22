@@ -6,7 +6,8 @@ import { blockedIn, blockedPhrases, publicFacts, unknownNumbers } from "@/test-u
 import * as content from "./constants";
 import { EXPERIENCE, STATS, VOTE_FLOW, VOTE_FLOW_GUARD } from "./constants";
 
-// Used when the master profile is not on disk (CI, Vercel)
+// Used when the master profile is not on disk (CI, Vercel). This repo is public: confidential names stay in the
+// profile and are read from there, never listed here
 const FALLBACK_BLOCKED = [
   "40%",
   "82%",
@@ -21,9 +22,6 @@ const FALLBACK_BLOCKED = [
   "1000 concurrent",
   "1,000 concurrent",
   "Kubernetes at work",
-  "Hermes",
-  "Acuity",
-  "EyeCare",
 ];
 
 // Links and profile handles ("github.com/Vaibhav0710") carry ids whose digits are not claims
@@ -82,9 +80,17 @@ describe("portfolio content", () => {
   });
 
   test("the blocked-phrase check catches a planted claim", () => {
-    const found = blockedIn("Cut latency by 40 % and served 1,000 concurrent votes at Acuity.", FALLBACK_BLOCKED);
+    const found = blockedIn("Cut latency by 40 % and served 1,000 concurrent votes.", FALLBACK_BLOCKED);
 
-    expect(found).toEqual(["40%", "1,000 concurrent", "Acuity"]);
+    expect(found).toEqual(["40%", "1,000 concurrent"]);
+  });
+
+  test("names listed as confidential in the profile are blocked", () => {
+    const sample = { never_claim: { confidential: ["client names (e.g. Example Clinic, Sample Care)"] } };
+
+    const found = blockedIn("Built an API for Example Clinic.", blockedPhrases(sample, ""));
+
+    expect(found).toEqual(["Example Clinic"]);
   });
 
   test("the snapshot shows 400+, 180+, ~2 yrs and 59", () => {
@@ -120,8 +126,12 @@ describe.skipIf(profile === null)("content against the master profile", () => {
   });
 
   test("the profile's blocked phrases include its private metrics and confidential names", () => {
+    const { confidential } = (profile as { never_claim: { confidential: string[] } }).never_claim;
+    const names = blockedPhrases({ never_claim: { confidential } }, facts);
+
     const blocked = blockedPhrases(profile as Record<string, unknown>, facts);
 
-    expect(blocked).toEqual(expect.arrayContaining(["82%", "AES-256", "10k", "Hermes", "Acuity Eye Group"]));
+    expect(names.length).toBeGreaterThanOrEqual(3);
+    expect(blocked).toEqual(expect.arrayContaining(["82%", "AES-256", "10k", ...names]));
   });
 });
