@@ -12,24 +12,10 @@ export interface NavLink {
   href: string;
 }
 
-export interface ChartLine {
-  text: string;
-}
-
-/** A number that counts up on scroll; the page always ends on `value` */
+/** A figure in the production snapshot */
 export interface Stat {
-  value: number;
-  decimals: number;
-  suffix: string;
-  /** The suffix as a screen reader should say it ("1.5 years", not "1.5 yrs") */
-  spokenSuffix: string;
+  figure: string;
   label: string;
-}
-
-export interface Pitch {
-  n: string;
-  title: string;
-  body: string;
 }
 
 export interface RoleBullet {
@@ -39,18 +25,21 @@ export interface RoleBullet {
 
 export interface Role {
   title: string;
-  type: string;
+  company: string;
+  description: string;
   period: string;
-  bullets: RoleBullet[];
+  stack: string[];
+  /** Always visible, strongest first */
+  highlights: RoleBullet[];
+  /** Behind the "more" disclosure */
+  more: RoleBullet[];
 }
 
-export interface Company {
-  name: string;
-  description: string;
-  location: string;
-  period: string;
+export interface Service {
+  icon: "api" | "data" | "llm";
+  title: string;
+  body: string;
   stack: string;
-  roles: Role[];
 }
 
 /** One stop on the journey of a vote through the voting system */
@@ -59,11 +48,6 @@ export interface Step {
   title: string;
   body: string;
   tech: string;
-}
-
-export interface FlowNode {
-  title: string;
-  note: string;
 }
 
 export interface Proof {
@@ -127,7 +111,7 @@ export interface Certification {
 }
 
 export interface ContactLink {
-  label: string;
+  label: "Email" | "Phone" | "LinkedIn" | "GitHub";
   value: string;
   href: string;
 }
@@ -139,7 +123,7 @@ export const PERSON = {
   name: "Vaibhav Jain",
   role: "Java backend developer",
   // Approved headline (targets/naukri.yaml, first rotation entry, shortened)
-  headline: "Java Spring Boot Developer | Backend, 1.5 yrs | Spring Boot, Spring Security, Spring Data JPA, Microservices",
+  headline: "Java Spring Boot Developer | Backend, around 2 years | Spring Boot, Spring Security, Spring Data JPA, Microservices",
   email: "vaibhav.jain.careers@gmail.com",
   // Shown in Contact (decided 2026-11-22)
   phone: "+91 8600948208",
@@ -162,190 +146,126 @@ export const PERSON = {
 
 // Button and link labels shared by the navbar and the hero, not claims
 export const ACTION_LABELS = {
-  email: "Email me",
+  email: "Email Vaibhav",
   cv: "Download CV",
-  linkedin: "LinkedIn profile",
-  github: "GitHub profile",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+  hire: "Hire / Contact",
 };
 
 // UI labels for the section links, not claims
 export const NAV_LINKS: NavLink[] = [
-  { name: "About", href: "#about" },
   { name: "Work", href: "#work" },
   { name: "Projects", href: "#projects" },
+  { name: "Freelance", href: "#freelance" },
   { name: "Skills", href: "#skills" },
-  { name: "Contact", href: "#contact" },
+  { name: "Connect", href: "#contact" },
 ];
 
 // ==========================================
-// Hero [sum_1, sum_5, proj_1.b6, proj_1.b9, proj_1.b10, qa_bank: notice_period, relocation]
+// Hero [sum_1, sum_2, sum_5, proj_1.b10, qa_bank: notice_period]
 // ==========================================
 export const HERO = {
-  badge: "Open to work · 30-day notice",
+  badge: "Open to backend roles & freelance · 30-day notice",
+  // Shown only in the dark theme, as a terminal prompt
+  prompt: "$ whoami",
+  headline: "Reliable backend systems, idempotent APIs, and clean data pipelines.",
+  // The paid stack and the Java project work stay in separate sentences: Java is not paid experience
   pitch:
-    "1.5 years shipping production APIs in healthtech (Python, Node.js, C#/.NET on Google Cloud), and Java with Spring Boot in a 6-service system I load-tested, chaos-tested and covered with 254 tests.",
-  locations: ["Pune, India", "Remote, any city in India", "Relocating: UAE, Europe, Japan, Canada, USA"],
-  // UI labels for the chart, not claims
-  chartHint: "Scroll to bring the chart into focus, or move the lens over it.",
-  chartLabel: "Focus chart",
+    "I'm Vaibhav Jain, a Java backend developer. I have around 2 years of experience shipping production healthtech services on Google Cloud in Python, Node.js and C#/.NET, and I build with Java and Spring Boot in a 6-service system covered by 254 tests.",
 };
 
-// Lines of the focus chart, largest first [sum_5, sum_1]
-export const CHART_LINES: ChartLine[] = [
-  { text: "Java" },
-  { text: "Spring Boot" },
-  { text: "Microservices · Kafka" },
-  { text: "PostgreSQL · Redis · Docker" },
-  { text: "1.5 years of production APIs" },
-  { text: "Pune · remote · relocation" },
-];
+// [sum_1, sum_6]
+export const SNAPSHOT = {
+  label: "Production snapshot",
+  period: "Apr 2025 – present",
+  notice: `Notice period: ${PERSON.noticePeriod}`,
+  place: "Pune · remote · relocation",
+};
 
-// The chart's last line, and the Contact heading [pack A2 closing line]
-export const CLOSING_LINE = "If you can read this, we should talk.";
-
-// ==========================================
-// About [pack A2, sum_1, edu_1, edu_2]
-// The statement is split so each part fills in turn on scroll.
-// ==========================================
-// UI label, not a claim
-export const ABOUT_LABEL = "About";
-
-export const ABOUT_STATEMENT: string[] = [
-  "I'm a backend developer who builds ",
-  "reliable APIs, background jobs ",
-  "and data pipelines. ",
-  "I care about idempotent APIs, ",
-  "honest metrics ",
-  "and code other people can maintain.",
-];
-
-export const ABOUT_STORY =
-  "I studied mechanical engineering, then moved to software through CDAC's PG-DAC programme, where Java became my core language. Since April 2025 I've shipped production backend services at IntelligentDX, a healthtech company building software for eye-care practices: an internship that turned into a full-time role.";
-
-// UI label, not a claim
-export const NUMBERS_LABEL = "In numbers";
-
-// UI label, not a claim
-export const WORK_LABEL = "Work";
-
-// [sum_1, sum_2, sum_6, exp_1.b38]
 export const STATS: Stat[] = [
-  {
-    value: 1.5,
-    decimals: 1,
-    suffix: " yrs",
-    spokenSuffix: " years",
-    label: "shipping production backend services on Google Cloud in Python, Node.js and C#/.NET",
-  },
-  { value: 400, decimals: 0, suffix: "+", spokenSuffix: "+", label: "pull requests authored" },
-  { value: 180, decimals: 0, suffix: "+", spokenSuffix: "+", label: "pull requests reviewed" },
-  { value: 59, decimals: 0, suffix: "", spokenSuffix: "", label: "design, API-contract and runbook documents written" },
-];
-
-// UI labels for the "What you get" section, not claims
-export const WHY_SECTION = {
-  label: "Why hire me",
-  eyebrow: "For hiring managers",
-  heading: "What you get if you hire me",
-};
-
-// "What you get if you hire me" [sum_1, exp_1.b34, proj_1.b10, proj_1.b9, proj_1.b6, exp_1.b23, proj_1.b5, exp_1.b38]
-export const WHY: Pitch[] = [
-  {
-    n: "1",
-    title: "Production experience, not only projects",
-    body: "1.5 years shipping backend services to production on Google Cloud. My treatment-plan booking API has been live since September 2026.",
-  },
-  {
-    n: "2",
-    title: "Java and Spring Boot you can inspect",
-    body: "A 6-service Spring Boot system with 254 automated tests, a Gatling load test and a chaos test. All of it is public on GitHub.",
-  },
-  {
-    n: "3",
-    title: "I build for failure",
-    body: "Idempotency keys, audit trails, HTTP 207 on partial success, circuit breakers with safe fallbacks. I design for the retry, the timeout and the partial failure, not only the happy path.",
-  },
-  {
-    n: "4",
-    title: "I write things down",
-    body: "59 design, API-contract and runbook documents and 180+ pull requests reviewed, so the next person can pick up my work.",
-  },
+  { figure: "400+", label: "PRs authored" },
+  { figure: "180+", label: "PRs reviewed" },
+  { figure: "~2 yrs", label: "in production backend" },
+  { figure: "59", label: "designs, API contracts and runbooks" },
 ];
 
 // ==========================================
-// Experience: one company, two roles [exp_1]
+// Experience: one company, one full-time role [exp_1.r1]
 // Paid work is Python, Node.js and C#/.NET. Never write or imply Java here.
 // ==========================================
-const ROLES: Role[] = [
-  {
-    title: "Junior Software Developer",
-    type: "Full-time",
-    period: "Nov 2025 – present",
-    bullets: [
-      {
-        // [exp_1.b34]
-        title: "Treatment-plan booking API",
-        text: "Books every visit of a multi-appointment plan across up to 15 parallel lanes, with atomic slot reservation, one audit row per appointment and 200/207/422 responses. In production since September 2026.",
-      },
-      {
-        // [exp_1.b29]
-        title: "Background sync at scale",
-        text: "Designed background sync (Cloud Scheduler to Cloud Run Jobs to PostgreSQL) for 213 providers × 111 locations × 70 visit types, replacing slow or timing-out external calls with indexed database reads.",
-      },
-      {
-        // [exp_1.b32, exp_1.b28]
-        title: "Faster slot search, FHIR R4 move",
-        text: "Cut the slot-search API from about 2.7–3.6 s to 1.7–2.5 s with a concurrent pager, and moved scheduling APIs to an EHR’s FHIR R4 API with unchanged API contracts.",
-      },
-      {
-        // [exp_1.b20, exp_1.b21]
-        title: "AI rule-generation platform",
-        text: "Designed a rule-generation platform around Claude (architecture, low-level design, API contract) with validation gates and a repair loop. Prompt caching cut cost per generated rule by about 27–31%.",
-      },
-      {
-        // [exp_1.b23]
-        title: "Cancel and reschedule, safely",
-        text: "Built cancel and reschedule APIs on an EHR with no native reschedule: book the new slot first, retry at timed offsets, return HTTP 207 on partial success and keep a full audit trail.",
-      },
-      {
-        // [exp_1.b30]
-        title: "Accuracy dashboard, end to end",
-        text: "Owned an accuracy dashboard (Flask and React/TypeScript) and redefined its metric to count only verified rows. QA reconciliation against the database passed 228 of 229 checks.",
-      },
-    ],
-  },
-  {
-    title: "Software Engineer Intern",
-    type: "Internship, converted to full-time",
-    period: "Apr 2025 – Oct 2025",
-    bullets: [
-      {
-        // [exp_1.b1, exp_1.b2]
-        title: "MongoDB to PostgreSQL migration",
-        text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback), verified with identical responses. 7 of them run in production.",
-      },
-      {
-        // [exp_1.b7]
-        title: "SSO with Azure AD",
-        text: "Built SSO login, token-validation and token-refresh APIs in a .NET identity service using Microsoft Azure AD.",
-      },
-      {
-        // [exp_1.b13, exp_1.b14]
-        title: "Claim-scrubbing integration",
-        text: "Built the first version in Node.js: an XML-to-JSON claim gateway and a Redis-first cache with PostgreSQL and Firestore fallbacks.",
-      },
-    ],
-  },
-];
+export const WORK_SECTION = {
+  heading: "Work",
+  intro: "Around 2 years at IntelligentDX building healthtech scheduling, EHR integrations and cloud sync pipelines.",
+  // UI label, not a claim
+  more: "More work at IntelligentDX",
+};
 
-export const EXPERIENCE: Company = {
-  name: "IntelligentDX",
-  description: "Healthtech software for eye-care practices",
-  location: "Pune, India",
+export const EXPERIENCE: Role = {
+  title: "Junior Software Developer",
+  company: "IntelligentDX",
+  description: "Healthtech software for eye-care practices · Full-time · Pune",
   period: "Apr 2025 – present",
-  stack: "Python (Flask), Node.js (Express), C#/.NET, PostgreSQL, MongoDB, Redis, BigQuery, Google Cloud",
-  roles: ROLES,
+  stack: [
+    "Python (Flask)",
+    "Node.js (Express)",
+    "C#/.NET",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "BigQuery",
+    "Google Cloud",
+    "FHIR R4",
+  ],
+  highlights: [
+    {
+      // [exp_1.b34]
+      title: "Treatment-plan booking API",
+      text: "Books every visit of a multi-appointment plan across up to 15 parallel lanes, with atomic slot reservation, one audit row per appointment and 200/207/422 responses. In production since September 2026.",
+    },
+    {
+      // [exp_1.b29]
+      title: "Background sync at scale",
+      text: "Designed background sync (Cloud Scheduler to Cloud Run Jobs to PostgreSQL) for 213 providers × 111 locations × 70 visit types, replacing slow or timing-out external calls with indexed database reads.",
+    },
+    {
+      // [exp_1.b32, exp_1.b28]
+      title: "Faster slot search, FHIR R4 move",
+      text: "Cut the slot-search API from about 2.7–3.6 s to 1.7–2.5 s with a concurrent pager, and moved scheduling APIs to an EHR’s FHIR R4 API with unchanged API contracts.",
+    },
+    {
+      // [exp_1.b20, exp_1.b21]
+      title: "AI rule-generation platform",
+      text: "Designed a rule-generation platform around Claude (architecture, low-level design, API contract) with validation gates and a repair loop. Prompt caching cut cost per generated rule by about 27–31%.",
+    },
+    {
+      // [exp_1.b1, exp_1.b2]
+      title: "MongoDB to PostgreSQL migration",
+      text: "Migrated 10 API read paths across 5 C#/.NET microservices in about 8 weeks (PL/pgSQL functions, Dapper repository layer, feature-flag fallback), verified with identical responses. 7 of them run in production.",
+    },
+  ],
+  more: [
+    {
+      // [exp_1.b23]
+      title: "Cancel and reschedule, safely",
+      text: "Built cancel and reschedule APIs on an EHR with no native reschedule: book the new slot first, retry at timed offsets, return HTTP 207 on partial success and keep a full audit trail.",
+    },
+    {
+      // [exp_1.b30]
+      title: "Accuracy dashboard, end to end",
+      text: "Owned an accuracy dashboard (Flask and React/TypeScript) and redefined its metric to count only verified rows. QA reconciliation against the database passed 228 of 229 checks.",
+    },
+    {
+      // [exp_1.b7]
+      title: "SSO with Azure AD",
+      text: "Built SSO login, token-validation and token-refresh APIs in a .NET identity service using Microsoft Azure AD.",
+    },
+    {
+      // [exp_1.b13, exp_1.b14]
+      title: "Claim-scrubbing integration",
+      text: "Built the first version in Node.js: an XML-to-JSON claim gateway and a Redis-first cache with PostgreSQL and Firestore fallbacks.",
+    },
+  ],
 };
 
 // ==========================================
@@ -355,7 +275,7 @@ export const EXPERIENCE: Company = {
 export const LEAD_PROJECT: Project = {
   title: "Blockchain-inspired online voting system",
   period: "Apr 2026 – present",
-  stack: "Java 17, Spring Boot",
+  stack: "Java 17 · Spring Boot · Spring Cloud · Kafka · Redis · PostgreSQL · Docker",
   summary:
     "An election platform split into 6 Spring Boot services, built so that nobody can vote twice and any tampering with a stored vote can be detected.",
   link: "https://github.com/Vaibhav0710/Voting_System",
@@ -408,15 +328,18 @@ export const JOURNEY: Step[] = [
   },
 ];
 
-// The flow diagram, client to result service [proj_1.b1, proj_1.b2, proj_1.b3, proj_1.b5]
-export const NODES: FlowNode[] = [
-  { title: "Client", note: "Voter with a JWT" },
-  { title: "API gateway", note: "Routing, rate limits, JWT · Eureka" },
-  { title: "Voting service", note: "Idempotency, Redis check, Resilience4j" },
-  { title: "PostgreSQL", note: "Unique user + election, hash chain" },
-  { title: "Kafka", note: "Vote events" },
-  { title: "Result service", note: "Real-time tallies" },
+// The path of one vote, client to result service [proj_1.b1, proj_1.b2, proj_1.b3, proj_1.b5]
+export const VOTE_FLOW: string[] = [
+  "Client",
+  "API gateway (JWT)",
+  "Voting service + Redis",
+  "PostgreSQL",
+  "Kafka",
+  "Result service",
 ];
+
+// The highlighted step of VOTE_FLOW: where double votes are stopped
+export const VOTE_FLOW_GUARD = "Voting service + Redis";
 
 // The order of checks in the vote demo, as in the voting service: the hash is built before the insert [proj_1.b2, proj_1.b5]
 export const VOTE_STEP_LABELS: string[] = [
@@ -428,19 +351,20 @@ export const VOTE_STEP_LABELS: string[] = [
   "Publish vote event to Kafka",
 ];
 
-// UI labels for the voting project sections, not claims; the flow description restates NODES [proj_1.b1, proj_1.b2, proj_1.b3, proj_1.b5]
+// UI labels for the projects section, not claims
+export const PROJECTS_SECTION = {
+  heading: "Projects",
+  intro: "Java and Spring Boot systems built outside work, focused on data integrity and clear boundaries.",
+};
+
+// UI labels for the voting project card, not claims
 export const VOTING_SECTIONS = {
-  galleryLabel: "Lead project",
-  galleryCue: "Follow one vote through it.",
-  flowHeading: "The architecture, one vote at a time",
-  flowIntro: "Keep scrolling: the vote travels from the client to the result service, lighting up each part it passes.",
-  flowDescription:
-    "Client calls the API gateway, which uses Eureka for discovery and routes to the voting service. The voting service checks Redis, validates the candidate, stores the vote in PostgreSQL with a SHA-256 hash chain, and publishes an event to Kafka, which the result service consumes to tally results in real time.",
-  demoEyebrow: "Try it",
-  demoHeading: "Try to vote twice",
+  flowLabel: "Vote request flow",
+  breakdownToggle: "Service breakdown",
+  reposHeading: "One repository per service",
+  demoToggle: "Try to vote twice (live demo)",
   demoIntro:
     "Cast a vote, then try again with a new request, or retry the exact same one. The checks run in the same order as the real voting service, with the same status codes and messages.",
-  proofEyebrow: "Voting system",
   proofHeading: "Tested, broken on purpose, measured",
   codeButton: "View the code",
 };
@@ -526,7 +450,7 @@ export const VOTING_REPOS: RepoLink[] = [
 const LLM_CONNECTOR_PROJECT: Project = {
   title: "LLM connector",
   period: "Dec 2026",
-  stack: "Java 21, Spring Boot 4",
+  stack: "Java 21 · Spring Boot 4 · PostgreSQL",
   summary:
     "A cloneable Spring Boot service that puts LLM providers behind one REST API: it lists each model's tokens used and left, and sends conversations through three hand-written adapters (OpenAI-compatible, Anthropic, Gemini), whole or streamed as Server-Sent Events. Daily and monthly token budgets come from its own PostgreSQL ledger; a call over budget gets 429 before the provider is called. 147 tests at 96% coverage, checked end to end against a local Ollama model and the Gemini API.",
   link: "https://github.com/Vaibhav0710/LLM_Connector_BoilerPlate",
@@ -536,7 +460,7 @@ const COURIER_PROJECT: Project = {
   // [proj_3.b1, proj_3.b2]
   title: "Courier management system",
   period: "2025",
-  stack: "Java, Spring Boot",
+  stack: "Java · Spring Boot · MySQL · React",
   summary:
     "A full-stack courier platform with Admin, User and Delivery Partner modules. Spring Boot REST backend with Spring Data JPA and MySQL, secured with Spring Security and JWT, validated with Bean Validation and documented with springdoc OpenAPI. React frontend.",
   link: "https://github.com/Vaibhav0710/Courier-management-system",
@@ -547,7 +471,6 @@ export const PROJECT_CARDS: Project[] = [LLM_CONNECTOR_PROJECT, COURIER_PROJECT]
 
 // UI labels for the other projects, not claims
 export const OTHER_PROJECTS = {
-  label: "Other projects",
   codeLink: "Code on GitHub",
   earlierHeading: "Earlier practice",
 };
@@ -573,6 +496,38 @@ export const MINOR_PROJECTS: MinorProject[] = [
     name: "Pizza-Shop",
     description: "Console pizza-ordering system with sign-up, menu, cart and orders. Core Java, JDBC, MySQL.",
     links: [{ name: "Code", link: "https://github.com/Vaibhav0710/Pizza-Shop" }],
+  },
+];
+
+// ==========================================
+// Freelance: services backed by work already done
+// ==========================================
+export const FREELANCE_SECTION = {
+  heading: "Freelance",
+  intro: "Available part-time for scoped backend work: APIs, data pipelines and database migrations.",
+};
+
+export const SERVICES: Service[] = [
+  {
+    // [exp_1.b34, exp_1.b23, proj_1.b2, proj_3.b1]
+    icon: "api",
+    title: "Backend APIs",
+    body: "Idempotent REST services in Java/Spring Boot, Python or Node.js, with clean contracts and authentication.",
+    stack: "Spring Boot · Flask · Express",
+  },
+  {
+    // [exp_1.b29, exp_1.b14, exp_1.b1]
+    icon: "data",
+    title: "Data and cloud sync",
+    body: "Scheduled sync jobs, Redis caching layers and MongoDB to PostgreSQL migrations with a fallback path.",
+    stack: "PostgreSQL · Redis · Google Cloud",
+  },
+  {
+    // [exp_1.b20, exp_1.b21]
+    icon: "llm",
+    title: "LLM workflows",
+    body: "Structured generation pipelines with validation gates, repair loops and prompt caching to control cost.",
+    stack: "Claude API · Validation",
   },
 ];
 
@@ -659,8 +614,8 @@ export const SKILL_FILTERS: SkillFilter[] = [
 
 // UI labels for the skills section, not claims
 export const SKILLS_SECTION = {
-  label: "Skills",
-  heading: "Backend, Java first",
+  heading: "Skills & Education",
+  intro: "Filter by where each technology was used: production healthtech, or Java projects and training.",
   filterLabel: "Filter skills",
   legend: "Filled dot: used in paid work at IntelligentDX. Ring: personal projects and training.",
   // Read after each chip, since the dot itself is decorative
@@ -740,22 +695,36 @@ export const CONTACT_LINKS: ContactLink[] = [
   { label: "GitHub", value: PERSON.githubLabel, href: PERSON.github },
 ];
 
-// [qa_bank: notice_period, relocation]; the heading is CLOSING_LINE
+// [qa_bank: notice_period, relocation]
 export const CONTACT_SECTION = {
-  label: "Connect",
-  notice: `Notice period ${PERSON.noticePeriod}. Open to ${PERSON.openTo}.`,
+  heading: "Connect",
+  intro: `Looking for Java and Spring Boot backend roles, and selected freelance projects. Open to ${PERSON.openTo}.`,
+  notice: `Notice period: ${PERSON.noticePeriod}.`,
 };
 
 // UI labels for the contact form, not claims
 export const CONTACT_FORM = {
-  heading: "Send a message",
+  label: "Send a message",
   name: "Your name",
   email: "Your email",
-  message: "Role or message",
+  message: "Role or project scope",
   send: "Send message",
   sending: "Sending…",
   sentHeading: "Message sent",
   sentBody: "Thanks for writing. I'll reply to the email address you gave.",
   sendAnother: "Send another message",
   error: "The message couldn't be sent. Please try again, or email me at",
+};
+
+// ==========================================
+// UI labels, not claims
+// ==========================================
+export const COMMAND_PALETTE = {
+  open: "Open command palette (Ctrl+K)",
+  shortcut: "Ctrl+K",
+  label: "Command palette",
+  placeholder: "Type a command: work, projects, cv...",
+  empty: "No matching command",
+  hint: "↑/↓ to move, Enter to run, Esc to close",
+  footerHint: "Press Ctrl+K for the command palette",
 };

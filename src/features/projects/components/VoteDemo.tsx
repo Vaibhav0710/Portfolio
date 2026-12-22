@@ -27,7 +27,7 @@ const RANDOM_BYTES = 16;
 // Pill colour and row border per step state, from the theme tokens
 const STEP_PILL: Record<StepState, string> = {
   idle: "text-muted border-muted",
-  run: "text-accent border-accent",
+  run: "text-accent-text border-accent-text",
   pass: "text-ok border-ok",
   hit: "text-info border-info",
   stop: "text-stop border-stop",
@@ -106,42 +106,40 @@ const useVoteRun = () => {
   return { demo, send, reset };
 };
 
-const buttonBase = "press min-h-12 rounded-full px-5 font-sans text-[15px] font-semibold";
-
 const Controls = ({ demo, send, reset }: ReturnType<typeof useVoteRun>) => (
   <div className="flex flex-wrap gap-2.5">
-    <button type="button" onClick={() => send("new")} className={`${buttonBase} cursor-pointer border-0 bg-ink text-paper`}>
+    <button type="button" onClick={() => send("new")} className="btn btn-primary px-4">
       {VOTE_DEMO.castNew}
     </button>
     <button
       type="button"
       onClick={() => send("retry")}
       disabled={demo.lastKey === null}
-      className={`${buttonBase} cursor-pointer border-[1.5px] border-ink bg-transparent text-ink`}
+      className="btn btn-secondary px-4"
     >
       {VOTE_DEMO.retrySame}
     </button>
     <button
       type="button"
       onClick={reset}
-      className="press min-h-12 cursor-pointer border-0 bg-transparent px-4 font-sans text-[15px] text-muted underline underline-offset-4"
+      className="link min-h-11 cursor-pointer px-3 font-button text-sm"
     >
       {VOTE_DEMO.reset}
     </button>
   </div>
 );
 
-const codeBlock = "m-0 overflow-x-auto whitespace-pre rounded-2xl bg-code p-5 font-mono text-[13.5px] leading-[1.6] text-on-band";
+const codeBlock = "overflow-x-auto whitespace-pre rounded-box border border-rule bg-code p-4 font-label text-xs leading-5 text-on-code";
 
 const StepList = ({ steps }: { steps: StepState[] }) => (
-  <ol aria-label={VOTE_DEMO.checksLabel} className="m-0 flex list-none flex-col gap-2 p-0">
+  <ol aria-label={VOTE_DEMO.checksLabel} className="flex flex-col gap-2">
     {VOTE_STEP_LABELS.map((label, i) => (
       <li
         key={label}
-        className={`flex items-center justify-between gap-3 rounded-xl border-[1.5px] bg-paper px-4 py-3 font-sans text-[15px] transition-colors duration-250 ${STEP_ROW[steps[i]]}`}
+        className={`flex items-center justify-between gap-3 rounded-box border bg-plate px-3 py-2 text-sm transition-colors ${STEP_ROW[steps[i]]}`}
       >
         <span className="text-ink">{label}</span>
-        <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[12.5px] font-bold ${STEP_PILL[steps[i]]}`}>
+        <span className={`shrink-0 rounded-pill border px-2 py-0.5 font-label text-xs ${STEP_PILL[steps[i]]}`}>
           {VOTE_DEMO.stepStatus[steps[i]]}
         </span>
       </li>
@@ -151,24 +149,24 @@ const StepList = ({ steps }: { steps: StepState[] }) => (
 
 const ResponsePanel = ({ response }: { response: DemoResponse | null }) => (
   <div className="flex flex-col gap-3">
-    <div className="flex items-center gap-3 font-sans">
-      <span className="text-sm text-muted">{VOTE_DEMO.responseLabel}</span>
+    <div className="flex items-center gap-3 font-label">
+      <span className="text-xs text-muted">{VOTE_DEMO.responseLabel}</span>
       <span
         data-status
-        className={`rounded-full border-[1.5px] border-current px-3.5 py-1.5 text-[15px] font-bold ${response ? STATUS_LOOK[response.status] : "text-muted"}`}
+        className={`rounded-pill border border-current px-3 py-1 text-xs font-bold ${response ? STATUS_LOOK[response.status] : "text-muted"}`}
       >
         {response ? statusLine(response) : VOTE_DEMO.waiting}
       </span>
     </div>
-    <pre aria-label={VOTE_DEMO.responseBodyLabel} className={`${codeBlock} min-h-[260px]`}>
+    <pre aria-label={VOTE_DEMO.responseBodyLabel} className={`${codeBlock} min-h-60`}>
       {response ? responseBody(response) : VOTE_DEMO.waitingBody}
     </pre>
-    {response && <p className="m-0 font-sans text-[13.5px] leading-normal text-muted">{EXPLAIN[response.status]}</p>}
+    {response && <p className="text-[13px] leading-5 text-muted">{EXPLAIN[response.status]}</p>}
     {/* Spoken once per finished run; empty while a run plays, so the same result twice is read twice */}
-    <p aria-live="polite" className="sr-only m-0">
+    <p aria-live="polite" className="sr-only">
       {response ? `${statusLine(response)}. ${EXPLAIN[response.status]}` : ""}
     </p>
-    <p className="m-0 font-sans text-[12.5px] text-muted">{VOTE_DEMO.caption}</p>
+    <p className="text-xs text-muted">{VOTE_DEMO.caption}</p>
   </div>
 );
 
@@ -178,7 +176,7 @@ export const VoteDemo = () => {
   const { demo } = run;
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-start gap-5">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-start gap-4">
       <div className="flex min-w-0 flex-col gap-4">
         <Controls {...run} />
         <pre aria-label={VOTE_DEMO.requestLabel} className={codeBlock}>

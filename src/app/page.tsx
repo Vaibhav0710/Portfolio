@@ -1,31 +1,26 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ProfileSection } from "@/features/profile";
-import { AboutSection, NumbersBand, WhyHire } from "@/features/about";
-import { WorkSection, SkillsSection, EducationSection } from "@/features/resume";
-import { OtherProjects, VotingProject } from "@/features/projects";
+import { WorkSection, SkillsSection } from "@/features/resume";
+import { ProjectsSection } from "@/features/projects";
+import { FreelanceSection } from "@/features/freelance";
 import { ContactSection } from "@/features/contact";
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:font-sans focus:text-paper"
-      >
+      <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">
         Skip to content
       </a>
       <Navbar />
       <main id="main">
-        <ProfileSection />
-        <AboutSection />
-        <NumbersBand />
-        <WhyHire />
-        <WorkSection />
-        <VotingProject />
-        <OtherProjects />
-        <SkillsSection />
-        <EducationSection />
+        <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 py-16">
+          <ProfileSection />
+          <WorkSection />
+          <ProjectsSection />
+          <FreelanceSection />
+          <SkillsSection />
+        </div>
         <ContactSection />
       </main>
       <Footer />

@@ -12,13 +12,9 @@ export const pickActiveSection = (entries: SectionCrossing[], current: string | 
   return crossing.length > 0 ? crossing[crossing.length - 1].id : current;
 };
 
-/** Sections with no nav link; watching them clears the highlight while they are on screen. */
-const UNLINKED_SECTION_IDS = { before: "top", after: "education" } as const;
+/** The hero has no nav link; watching it clears the highlight while it is on screen. */
+const HERO_ID = "top";
 
-export const watchedSectionIds = (linkedIds: string[]): string[] => [
-  UNLINKED_SECTION_IDS.before,
-  ...linkedIds,
-  UNLINKED_SECTION_IDS.after,
-];
+export const watchedSectionIds = (linkedIds: string[]): string[] => [HERO_ID, ...linkedIds];
 
 export const sectionIdFromHref = (href: string): string => href.replace(/^#/, "");

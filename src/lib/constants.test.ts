@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 import { blockedIn, blockedPhrases, publicFacts, unknownNumbers } from "@/test-utils/truth";
 import * as content from "./constants";
-import { ABOUT_STATEMENT, STATS, WHY } from "./constants";
+import { EXPERIENCE, STATS, VOTE_FLOW, VOTE_FLOW_GUARD } from "./constants";
 
 // Used when the master profile is not on disk (CI, Vercel)
 const FALLBACK_BLOCKED = [
@@ -87,18 +87,22 @@ describe("portfolio content", () => {
     expect(found).toEqual(["40%", "1,000 concurrent", "Acuity"]);
   });
 
-  test("stats end on 1.5, 400, 180, 59", () => {
-    const targets = STATS.map((stat) => stat.value);
-
-    expect(targets).toEqual([1.5, 400, 180, 59]);
+  test("the snapshot shows 400+, 180+, ~2 yrs and 59", () => {
+    expect(STATS.map((stat) => stat.figure)).toEqual(["400+", "180+", "~2 yrs", "59"]);
   });
 
-  test("the about statement has the six parts the fill classes s1-s6 expect", () => {
-    expect(ABOUT_STATEMENT).toHaveLength(6);
+  test("IntelligentDX is one role and no internship is mentioned", () => {
+    expect(EXPERIENCE.title).toBe("Junior Software Developer");
+    expect(EXPERIENCE.period).toBe("Apr 2025 – present");
+    expect(allText).not.toMatch(/\bintern(ship)?\b/i);
   });
 
-  test("there are four hiring cards for the four entrance delays", () => {
-    expect(WHY).toHaveLength(4);
+  test("the paid role never mentions Java", () => {
+    expect(collectText(EXPERIENCE).join("\n")).not.toMatch(/\bjava\b|spring/i);
+  });
+
+  test("the highlighted step is part of the vote flow", () => {
+    expect(VOTE_FLOW).toContain(VOTE_FLOW_GUARD);
   });
 });
 

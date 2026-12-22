@@ -15,7 +15,7 @@ wrong project descriptions and wrong education, which could fail a recruiter's o
 **Objectives:** truth-only content from one source; Java-first positioning without implying Java at work; fast,
 accessible, mobile-friendly page; one-click contact and CV.
 
-**Scope:** one page: hero, about, work, projects, skills, education/certifications, connect. Out of scope for now:
+**Scope:** one page: hero, work, projects, freelance, skills and education, connect. Out of scope for now:
 tracked links, SEO automation.
 
 **Methodology:** read the brief and master profile → map every old claim → rewrite content into one data file
@@ -23,22 +23,40 @@ with source ids → redesign → verify (lint, types, build, truth grep, screens
 
 **System design:** see `docs/ARCHITECTURE.md`.
 
-**Modules:** profile (hero), about, resume (work, skills, education), projects (+ diagram), contact (+ form).
+**Modules:** profile (hero), resume (work, skills, education), projects (+ vote demo), freelance, contact (+ form).
 
-**Implementation highlights:** container-unit chart typography; skills marked work vs. projects; architecture SVG
-drawn from the voting-system README; cached photo proxy; removed GSAP, Lenis and four unused packages.
+**Implementation highlights:** two themes as token sets on one markup; skills marked work vs. projects; browser-only
+vote demo; cached photo proxy; removed GSAP, Lenis and four unused packages.
 
 **Results:** lint, type check and production build pass; no page overflow at 375 px; truth grep clean.
 
 **Challenges:** fitting the chart lines at every width; keeping the email on one line; the browser preview pane's
 screenshots going stale (solved with headless Chrome captures).
 
-**Future scope:** Playwright smoke tests for the scroll motion; per-application tracked links; SEO; move the photo into the repo.
+**Future scope:** Playwright smoke tests; per-application tracked links; SEO; move the photo into the repo.
 
 **References:** `career/briefs/PORTFOLIO_BRIEF.md`, `career/master_profile.yaml`, C-DAC PG-DAC page
 (https://cdac.in/?id=DAC).
 
 ## Part 2: log (newest first)
+
+### 2026-12-22
+- Redesign from the two Stitch screens (built on the branch, not deployed): "Warm Editorial Paper" is the light theme
+  and "Dark Hacker" the dark theme, on the existing toggle. New: production snapshot, freelance section, Ctrl+K
+  command palette. Removed: focus chart and lens, pinned scroll story, count-up, tilt, about and hiring cards.
+- Kept although the designs left them out: hero photo, vote demo, test results, LLM connector, certifications, phone.
+- Truth fixes against the designs and the old page:
+  - IntelligentDX is one full-time role (master profile, 2026-12-22); the internship role and wording are gone, and a
+    test now fails if they return.
+  - Not copied from the designs: "-35%" slot-search latency and "zero-downtime" migrations (neither is in the
+    profile). The measured 2.7–3.6 s to 1.7–2.5 s stays.
+- Experience now reads "around 2 years" (tile: "~2 yrs") instead of 1.5, at Vaibhav's request: the same wording as the
+  CV summary. The exact figure is 1.7 years (Apr 2025 to Dec 2026), so it never says a flat "2 years".
+- Design changes for readability: body and accent text use darker (light) or lighter (dark) tones than the designs,
+  because their taupe and bronze text is under 4.5:1. Floating particles and the rotating job title were left out.
+- Verified: 93 tests, lint, types, build, truth grep; 1280, 768 and 375 px light, 1280 and 320 px dark (no sideways
+  scroll, text contrast, 44 px targets); vote demo, theme toggle, phone menu, palette, 404. Not verified: real
+  phones, Firefox and Safari, screen readers, Lighthouse, a real form send.
 
 ### 2026-12-09
 - Incident: the hero photo showed only its alt text on the live site. The Drive photo file (`1oxR5w…`) was no
