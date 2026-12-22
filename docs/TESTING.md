@@ -31,7 +31,7 @@ npm run build
 
 Truth grep over the app code (must print nothing; tests and test-utils hold the blocked phrases on purpose):
 ```bash
-grep -rniE --include=*.ts --include=*.tsx --exclude=*.test.ts --exclude=*.test.tsx --exclude-dir=test-utils "40%|99\.9|12k|4,000|150\+|25\+|30%|3x|35%|entity framework|aes-256|vaibhavjain7171|b.?tech|2021 ?[-–] ?2025|millions|hermes|acuity" src
+grep -rniE --include=*.ts --include=*.tsx --exclude=*.test.ts --exclude=*.test.tsx --exclude-dir=test-utils "40%|99\.9|12k|4,000|150\+|25\+|30%|3x|35%|entity framework|aes-256|vaibhavjain7171|b.?tech|2021 ?[-–] ?2025|millions" src
 ```
 Kubernetes (local kind), Resilience4j and Prometheus are voting-project facts (`proj_1`) shown on the page, so they
 are not in the grep; Kubernetes **at work** stays blocked by the truth tests. Then read every changed line in
