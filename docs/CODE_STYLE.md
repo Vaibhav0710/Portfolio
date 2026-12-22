@@ -8,7 +8,7 @@
 - Server components by default; add `"use client"` only for state or browser APIs (the client islands listed in
   `docs/ARCHITECTURE.md`). Keep an island's logic in a pure function in `src/lib/<name>.ts` with a
   `<name>.test.ts` beside it; the component only wires events and state.
-- Shared UI pieces go in `src/components/ui/` (e.g. `TiltCard`), page chrome in `src/components/layout/`.
+- Shared UI pieces go in `src/components/ui/` (e.g. `SectionRow`), page chrome in `src/components/layout/`.
 - Types for content live next to the data in `src/lib/constants.ts` (`interface`, PascalCase).
 - Names: components PascalCase, constants UPPER_SNAKE_CASE, props/vars camelCase.
 - Errors: catch network failures and show the user a clear next step; log with `console.error` without secrets.
@@ -23,25 +23,13 @@
 - Sentence case for headings and buttons; plain verbs ("Send message", "Download CV"); one label per intent across the page.
 
 ## Tailwind CSS v4
-- Use the tokens (`bg-paper`, `text-ink`, `text-muted`, `border-rule`, `text-accent`, `bg-plate`, `bg-tint`);
-  no raw hex colours in components.
-- Buttons and button-like links get `press` and at least `min-h-11`; hover cards get `lift`, tilting cards use
-  `TiltCard` (`tilt`); inputs use `field`. Do not override what these classes own (transform, transition, outline)
-  with utilities on the same element.
-- `font-sans` (Archivo) for UI, default serif for body, `font-mono` (JetBrains Mono) for code blocks. Utility
-  classes inline; shared shells go in components, not in custom CSS.
-- `globals.css` holds only tokens, base styles and the small component classes (`.link`, `.navlink`, `.rowlink`,
-  `.field`).
-
-## Motion CSS (`src/app/motion.css`)
-- All scroll-driven animation, pin rules and `.lift` / `.tilt` / `.press` live here, **unlayered**: a layered rule
-  would lose to Tailwind utilities and a stray utility could cancel a pin.
-- Every animation rule goes inside `@supports (animation-timeline: scroll())` and
-  `@media (prefers-reduced-motion: no-preference)`; pins also need `(min-width: 1000px) and (min-height: 590px)`.
-  Outside those blocks the element must already show its final state.
-- `animation` resets the timeline and range, so a range class comes after its animation class.
-- No class switch on `<html>` for motion, and no JS scroll listeners for effects CSS can do.
-- Don't name keyframes or classes after Tailwind utilities (`grow`, `pulse`): hence `.grow-in` and `live-pulse`.
+- Use the tokens (`bg-paper`, `bg-plate`, `text-ink`, `text-muted`, `border-rule`, `text-accent-text`,
+  `rounded-card`); no raw hex colours in components. Accent-coloured text is `text-accent-text`, never `text-accent`.
+- A theme difference belongs in a token first; use a `dark:` utility only when a token cannot express it.
+- Buttons use `btn` with `btn-primary` or `btn-secondary`; other controls get at least `min-h-11`; inputs use `field`.
+- Fonts by role: `font-display`, `font-body` (default), `font-label`, `font-button`.
+- `globals.css` holds tokens, base styles, the small component classes and the two dark-theme effects. Animations
+  stop under `prefers-reduced-motion`.
 
 ## Dependencies
 Runtime deps: Next, React, React DOM, `@phosphor-icons/react` (icons) and `@vercel/analytics`. No animation or

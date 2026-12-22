@@ -7,7 +7,7 @@ Java claims are real, and how to contact him. The old site had unverified number
 the core requirement.
 
 ## Goals
-- Position Vaibhav as a Java/Spring Boot backend developer with 1.5 years of production backend work.
+- Position Vaibhav as a Java/Spring Boot backend developer with around 2 years of production backend work.
 - Every statement is true and traceable to `career/master_profile.yaml`.
 - Make contact and the CV one click away.
 
@@ -22,38 +22,34 @@ the core requirement.
 
 ## Functional requirements
 Sections, top to bottom (`src/app/page.tsx`):
-1. **Hero**: photo (light-background photo in the light theme, black-and-white one in the dark theme), open-to-work badge, pitch, location chips, Email me / Download CV / LinkedIn / GitHub, and the
-   focus chart (sharpens on scroll, lens on hover) ending in "If you can read this, we should talk."
-2. **About**: a short first-person statement that fills in as you scroll, then a short story.
-3. **In numbers**: 1.5 years, 400+ pull requests authored, 180+ reviewed, 59 documents written.
-4. **Why hire me**: four cards.
-5. **Work**: IntelligentDX once, two roles (intern Apr–Oct 2025, Junior Software Developer Nov 2025–present) as
-   titled cards on a timeline.
-6. **Voting system** (lead project): one vote's journey as sideways cards, the flow diagram, the "try to vote twice"
-   demo (201 / 200 replay / 409), proof (tests, load run, near-simultaneous votes, chaos checks, Kubernetes on
-   kind, observability) and per-service repo links.
-7. **Other projects**: LLM connector and Courier cards, then earlier practice.
-8. **Skills**: backend only, filterable by "Used at work" / "Projects and training".
-9. **Education** (PG-DAC with modules; B.E. Mechanical, MESCOE/SPPU, 2019–2023) and certifications.
-10. **Contact**: closing line, notice period and open-to locations, email, phone, LinkedIn and GitHub cards,
-    Download CV and the message form.
-11. CV PDF downloadable in one click (hosted in Google Drive, so it updates without a deploy).
+1. **Hero**: photo (one per theme), open-to-work badge, headline, pitch, Email Vaibhav / Download CV / GitHub /
+   LinkedIn, and the production snapshot (400+ PRs authored, 180+ reviewed, ~2 years, 59 documents, notice period).
+2. **Work**: IntelligentDX as one full-time role (Apr 2025–present): five highlights, four more behind a disclosure.
+3. **Projects**: the voting system (vote flow, test results, service breakdown with repo links, and the "try to vote
+   twice" demo with 201 / 200 replay / 409), LLM connector and Courier cards, then earlier practice.
+4. **Freelance**: three services backed by work already done.
+5. **Skills & Education**: backend skills filterable by "Used at work" / "Projects and training"; PG-DAC with
+   modules, B.E. Mechanical, certifications.
+6. **Connect**: open-to locations, notice period, email, phone, LinkedIn, GitHub, Download CV and the message form.
+7. CV PDF downloadable in one click (hosted in Google Drive, so it updates without a deploy).
+8. Ctrl+K command palette for keyboard navigation.
 
 ## Non-functional requirements
 - Truth: no number or claim that isn't in the master profile.
 - Works from 320 px phones to wide desktops; no sideways page scroll.
 - Light and dark mode (toggle, saved choice, no flash); visible keyboard focus; reduced motion respected.
-- Motion is CSS only and optional: without scroll timelines or with reduced motion every section is fully readable.
+- Little motion, all of it off with reduced motion.
 - Static page (fast, cheap); only the photo proxy and form call out.
 
 ## Success measures
 - Zero claims outside the master profile (grep check in `docs/TESTING.md`).
-- `npm test`, lint, type check and build pass; no sideways scroll at 375, 1000, 1280 and 1536 px.
+- `npm test`, lint, type check and build pass; no sideways scroll at 320, 375, 768 and 1280 px.
 - Visits and referrers in Vercel Web Analytics (since 2026-10-14); recruiters reply via the form or email.
 
 ## Roadmap
 - Done 2026-10: truthful rewrite + eye-chart redesign.
 - Done 2026-11-24: motion redesign (scroll story, dark toggle, vote demo, skill filter).
+- Built 2026-12-22 (not deployed): Stitch redesign, warm paper light theme and terminal dark theme.
 - Done 2026-10-14: Vercel Web Analytics (page views, referrers).
 - Next: per-application tracked links (`?r=code`), SEO (Job/PLAN.md section 9).
 
